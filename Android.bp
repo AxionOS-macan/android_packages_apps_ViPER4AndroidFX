@@ -1,0 +1,43 @@
+android_app_import {
+    name: "ViPER4Android",
+    owner: "ViperFX",
+    apk: "system_ext/priv-app/ViPER4Android/ViPER4Android.apk",
+    preprocessed: true,
+    presigned: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    overrides: [
+        "AudioFX",
+        "MusicFX",
+    ],
+    required: ["privapp-permissions-viper4android.xml"],
+    system_ext_specific: true,
+}
+
+prebuilt_etc_xml {
+    name: "privapp-permissions-viper4android.xml",
+    src: "privapp-permissions-viper4android.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libv4a_aidl",
+    owner: "ViperFX",
+    srcs: ["vendor/lib64/soundfx/libv4a_aidl.so"],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "libfmq",
+        "liblog",
+    ],
+    strip: {
+        none: true,
+    },
+    compile_multilib: "64",
+    relative_install_path: "soundfx",
+    soc_specific: true,
+}

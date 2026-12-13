@@ -1,0 +1,2 @@
+# The ViPER driver publishes its control service from the audio HAL.
+add_service(hal_audio_default, viper_control_service)

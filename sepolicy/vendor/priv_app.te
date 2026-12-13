@@ -1,0 +1,6 @@
+# Let the ViPER4Android app reach the driver's control service.
+allow priv_app viper_control_service:service_manager find;
+binder_call(priv_app, hal_audio_default)
+
+# The app lists services to detect the AIDL audio effect HAL.
+allow priv_app servicemanager:service_manager list;
